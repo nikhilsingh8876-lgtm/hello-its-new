@@ -11,6 +11,11 @@ st.set_page_config(
 
 # Load trained model
 model_path = Path(__file__).resolve().parent.parent / "disaster_model_v2.pkl"
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, "disaster_model_v2.pkl")
+
 model = joblib.load(model_path)
 
 # Custom styling
